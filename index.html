@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"/>
+  <meta name="color-scheme" content="dark"/>
+  <link rel="icon" href="data:,"/>
+  <title>Annihilation — Hybrid 3D</title>
+  <link rel="stylesheet" href="/src/style.css"/>
+</head>
+<body>
+  <div id="wrap">
+    <div id="topbar">
+      <div class="res metal" id="resM"><span class="lab">METAL</span><div class="bar"><i id="mbar"></i></div><span class="num" id="mnum">0</span><span class="flow" id="mflow"></span></div>
+      <div class="res energy" id="resE"><span class="lab">ENERGY</span><div class="bar"><i id="ebar"></i></div><span class="num" id="enum">0</span><span class="flow" id="eflow"></span></div>
+      <span id="wind"></span>
+      <span id="clock">0:00</span>
+      <span id="perfhud" title="FPS · draws · tris · tier · pixel ratio">-- FPS · -- draws · -- tris · LOW · PR 0.50</span>
+      <button class="tbtn" id="fogbtn" title="Toggle fog of war">FOG</button>
+      <button class="tbtn" id="mutebtn" title="Mute / unmute sound (M)">SOUND</button>
+      <input type="range" id="volslider" min="0" max="100" value="80" title="Sound volume" aria-label="Sound volume"/>
+      <button class="tbtn on" id="musicbtn" title="Music on / off and local soundtrack slots">MUSIC</button>
+      <input type="range" id="musicslider" min="0" max="100" value="55" title="Music volume" aria-label="Music volume"/>
+      <button class="tbtn on" id="edgebtn" title="Toggle edge-of-screen camera pan">EDGE</button>
+      <button class="tbtn" id="helpbtn" title="Controls help">HELP</button>
+      <button class="tbtn" id="pausebtn" title="Pause / resume">❚❚</button>
+      <button class="tbtn" id="speedbtn" title="Game speed">1×</button>
+      <button class="tbtn" id="qbtn" title="Graphics quality">Q·AUTO</button>
+    </div>
+    <div id="stage">
+      <canvas id="game"></canvas>
+      <div id="alert"></div>
+      <div id="musicpanel" class="hidden">
+        <div class="mkick">LOCAL SOUNDTRACK</div>
+        <p>Drop an .mp3, .ogg, or .wav into a slot, or place files in <code>public/music/build</code> and <code>public/music/battle</code>. Empty slots stay silent. Right-click MUSIC to mute the soundtrack.</p>
+        <div class="mslot" id="slot-build" data-slot="build">
+          <b>BUILD</b>
+          <span id="buildtrack">No calm track</span>
+          <button class="tbtn" id="buildpick" type="button">CHOOSE</button>
+          <input id="buildfile" type="file" accept=".mp3,.ogg,.wav,audio/*" hidden/>
+        </div>
+        <div class="mslot" id="slot-battle" data-slot="battle">
+          <b>BATTLE</b>
+          <span id="battletrack">No combat track</span>
+          <button class="tbtn" id="battlepick" type="button">CHOOSE</button>
+          <input id="battlefile" type="file" accept=".mp3,.ogg,.wav,audio/*" hidden/>
+        </div>
+      </div>
+      <div id="pausedchip" class="hidden">PAUSED<span>camera and selection still work</span></div>
+      <div id="livestats"></div>
+      <div id="objectives">
+        <div id="objhead"><span>OBJECTIVES</span><span id="objcount">0/5</span></div>
+        <ol id="objlist">
+          <li data-obj="mex"><span class="tick">○</span><span class="olab">Build a Metal Extractor on a crystal patch</span></li>
+          <li data-obj="energy"><span class="tick">○</span><span class="olab">Build Solar / Wind energy</span></li>
+          <li data-obj="factory"><span class="tick">○</span><span class="olab">Build a Kbot Lab (or any factory)</span></li>
+          <li data-obj="army"><span class="tick">○</span><span class="olab">Queue / build 5 combat units</span></li>
+          <li data-obj="attack"><span class="tick">○</span><span class="olab">Select your army and attack-move toward the enemy (A)</span></li>
+        </ol>
+      </div>
+      <div id="dragbox" class="hidden"></div>
+      <div id="formhint" class="hidden"></div>
+      <div class="overlay" id="menu">
+        <div class="card">
+          <div class="kick">FAN HOMAGE · HYBRID 3D REAL-TIME STRATEGY</div>
+          <h1>Total<br><span>Annihilation</span></h1>
+          <p>Two Commanders. One metal world. Your Commander builds, reclaims, repairs, and carries a disintegrator gun. <b>Destroy the enemy Commander. Keep yours alive.</b></p>
+          <div id="maplabel">CHOOSE MAP</div>
+          <div id="mapgrid"></div>
+          <div class="cols">
+            <div><b>Economy streams</b> — construction drains metal and energy per second. The top bar shows income, spending, and net.</div>
+            <div><b>Extractors</b> yield most on crystal patches. Wind varies; solar is steady. Wreckage is metal.</div>
+            <div><b>Camera</b> — WASD or arrows pan, scroll zooms, Q/E rotate, Backspace resets the angle.</div>
+            <div><b>Orders</b> — right-click move/attack/reclaim, right-drag sets a formation line, A attack-moves, D fires the D-gun.</div>
+          </div>
+          <div class="row">
+            <div class="seg" id="diffseg" role="group" aria-label="Difficulty">
+              <button data-d="0">SKIRMISH</button>
+              <button data-d="1" class="on">WAR</button>
+              <button data-d="2">ANNIHILATION</button>
+            </div>
+            <button id="startbtn">DEPLOY COMMANDER</button>
+          </div>
+          <p class="fine">Original procedural units, terrain, and synth, layered with verified CC0 sound effects. A homage, not the original game. See CREDITS.md.</p>
+        </div>
+      </div>
+      <div class="overlay hidden" id="help">
+        <div class="card">
+          <div class="kick">CONTROLS</div>
+          <h1 style="font-size:32px">Orders &amp; <span>Camera</span></h1>
+          <div class="cols">
+            <div><b>Left-click</b> select · <b>drag</b> box-select · <b>Shift</b> adds</div>
+            <div><b>Right-click</b> move, attack, repair, reclaim, or assist</div>
+            <div><b>Right-drag</b> formation line · <b>Shift+right-click</b> queues</div>
+            <div><b>A</b> attack-move · <b>S</b> stop · <b>H</b> hold · <b>D</b> D-gun</div>
+            <div><b>WASD / arrows / edge</b> pan · <b>scroll</b> zoom · <b>Q/E</b> rotate</div>
+            <div><b>C</b> centre Commander · <b>M</b> mute · <b>Esc</b> cancel or pause</div>
+            <div class="wide">Build buttons arm a 3D ghost. Green is a valid site, red is blocked. Metal Extractors snap to crystal patches. Factories queue units; click a queue chip to cancel.</div>
+          </div>
+          <div class="row"><button id="helpclose" class="tbtn">CLOSE</button></div>
+        </div>
+      </div>
+      <div class="overlay hidden" id="endcard">
+        <div class="card">
+          <div class="kick" id="endkick">MISSION COMPLETE</div>
+          <h1 id="endtitle">Victory</h1>
+          <p id="endtext"></p>
+          <div class="row"><button id="againbtn">PLAY AGAIN</button><button id="menubtn" class="tbtn">CHANGE MAP</button></div>
+        </div>
+      </div>
+    </div>
+    <div id="panel">
+      <div id="mapbox">
+        <canvas id="minimap" width="202" height="132"></canvas>
+        <div id="maprow"><button class="tbtn" id="homebtn">BASE</button></div>
+      </div>
+      <div id="selbox">
+        <div id="selname">No selection</div>
+        <div id="seldesc">Select your Commander to build. Drag a box to select an army.</div>
+        <div id="selhp"><i id="selhpfill"></i></div>
+        <div id="orders"></div>
+      </div>
+      <div id="buildbox">
+        <div id="buildtitle">BUILD</div>
+        <div id="buildgrid"></div>
+        <div id="queue"></div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
