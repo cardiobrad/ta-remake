@@ -1,4 +1,12 @@
-# Iron Divide — Stormbreak
+# Iron Divide — Overwatch 1.1
+
+## Latest playable build — Overwatch 1.1
+
+[**Download Get-Overwatch.zip**](https://github.com/cardiobrad/ta-remake/raw/refs/heads/titan-arsenal/Get-Overwatch.zip), extract it, open `Get-Overwatch.html` and select **Download game**. It verifies and saves the original `Iron-Divide-Overwatch-1.1.html` (100,245,749 bytes). The game itself is one self-contained HTML file and runs offline after download. If you have a repository ZIP, select all 21 files from `Overwatch-1.1-playable/data` in the helper instead.
+
+SHA-256: `71710ceb41706b5a7be4df5c00243ec4f2ed396c22426725ec2de463cff1511b`.
+
+## Previous release — Stormbreak
 
 A real-time strategy game in a single HTML file, built with Three.js as an homage to the 1997 game Total Annihilation. Lead Vanguard or Foundry across nine battlefields, from highlands and frozen ridges to volcanic ground and island archipelagos. Build your economy, raise an army, and destroy the enemy Commander before yours falls.
 

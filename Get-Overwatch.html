@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Iron Divide — Get Overwatch 1.1</title><style>
+:root{color-scheme:dark;font:16px system-ui;color:#d8e3e9;background:#10171b}body{max-width:700px;margin:9vh auto;padding:22px}main{border:1px solid #52646c;background:#1a252b;padding:32px;border-radius:6px}h1{letter-spacing:.08em;margin:0;color:#e3edec}h2{color:#75dcdb;letter-spacing:.15em;font-size:1rem}p{line-height:1.6}button{background:#217f87;color:white;border:1px solid #74e0de;padding:12px 20px;font:bold 16px system-ui;cursor:pointer;border-radius:4px}button:disabled{opacity:.5;cursor:wait}progress{width:100%;height:18px;accent-color:#75dcdb}#status{min-height:2.6em;color:#d4e1e6}details{margin-top:24px}a{color:#75dcdb}small{overflow-wrap:anywhere;color:#9cafb7}input{max-width:100%}
+</style></head><body><main><h1>IRON DIVIDE</h1><h2>OVERWATCH 1.1 · OFFLINE GAME</h2><p>Download the complete original 100.2 MB game. This helper retrieves the 21 pieces, verifies the exact file, and saves <strong>Iron-Divide-Overwatch-1.1.html</strong>. Open that saved HTML in your desktop browser to play offline.</p><button id="download">Download game</button><p id="status" role="status" aria-live="polite">Ready.</p><progress id="progress" value="0" max="100245749"></progress><details><summary>Already downloaded the repository ZIP?</summary><p>Select all 21 files in <code>Overwatch-1.1-playable/data</code> to assemble locally without an internet connection.</p><input id="local" type="file" multiple></details><p><small>Original SHA-256: 71710ceb41706b5a7be4df5c00243ec4f2ed396c22426725ec2de463cff1511b</small></p></main>
+<script>
+'use strict';
+const SIZE=100245749, SHA='71710ceb41706b5a7be4df5c00243ec4f2ed396c22426725ec2de463cff1511b', FILE='Iron-Divide-Overwatch-1.1.html', ROOT='https://raw.githubusercontent.com/cardiobrad/ta-remake/titan-arsenal/Overwatch-1.1-playable/data/';
+const names=Array.from({length:21},(_,i)=>'part-'+String(i).padStart(2,'0'));
+const status=document.querySelector('#status'),progress=document.querySelector('#progress'),button=document.querySelector('#download'),input=document.querySelector('#local');
+let busy=false;
+async function assemble(read){
+ if(busy)return;busy=true;button.disabled=true;input.disabled=true;progress.value=0;
+ try{
+  if(!globalThis.crypto?.subtle)throw new Error('This browser cannot verify SHA-256. Open the downloaded helper in a current desktop browser.');
+  const result=new Uint8Array(SIZE);let offset=0;
+  for(let i=0;i<names.length;i++){status.textContent='Retrieving part '+(i+1)+' of '+names.length+'…';const buf=new Uint8Array(await read(names[i]));const expected=Math.min(5000000,SIZE-offset);if(buf.length!==expected)throw new Error(names[i]+' has the wrong size.');result.set(buf,offset);offset+=buf.length;progress.value=offset;}
+  status.textContent='Verifying the complete game…';const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',result)),x=>x.toString(16).padStart(2,'0')).join('');if(digest!==SHA)throw new Error('Checksum did not match. No game was saved.');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([result],{type:'text/html;charset=utf-8'}));link.download=FILE;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),60000);status.textContent='Verified. Your game is downloading. Open the saved HTML to play.';
+ }catch(err){status.textContent='Could not assemble game: '+err.message;}finally{busy=false;button.disabled=false;input.disabled=false;}
+}
+button.onclick=()=>assemble(async name=>{let r=await fetch(ROOT+name,{cache:'no-store'});if(!r.ok)throw new Error(name+' returned HTTP '+r.status);return r.arrayBuffer();});
+input.onchange=()=>{let files=new Map(Array.from(input.files,x=>[x.name,x]));assemble(name=>{const f=files.get(name);if(!f)throw new Error('Missing '+name);return f.arrayBuffer()});};
+</script></body></html>
