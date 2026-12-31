@@ -1,14 +1,18 @@
-# Iron Divide: Warfront
+# Iron Divide — Stormbreak
 
 A real-time strategy game in a single HTML file, built with Three.js as an homage to the 1997 game Total Annihilation. Lead Vanguard or Foundry across nine battlefields, from highlands and frozen ridges to volcanic ground and island archipelagos. Build your economy, raise an army, and destroy the enemy Commander before yours falls.
 
 ## Play offline
 
-1. Open [Iron Divide: Warfront](https://github.com/cardiobrad/ta-remake/blob/titan-arsenal/Iron-Divide-Warfront.html) on GitHub. GitHub cannot display this 63 MB file in the page itself.
-2. Use the **Download raw file** button at the top right of the file panel.
-3. Open the downloaded `Iron-Divide-Warfront.html` in a desktop web browser. Choose Vanguard or Foundry and a battlefield, then select **Deploy**.
+1. [Download Get-Stormbreak.zip](https://github.com/cardiobrad/ta-remake/raw/refs/heads/titan-arsenal/Get-Stormbreak.zip) and extract it.
+2. Open `Get-Stormbreak.html` in your desktop browser and click **Download Game**. The page fetches 99.4 MB from GitHub, verifies the game and saves a single HTML file.
+3. Open `Iron-Divide-Stormbreak.html`, choose Vanguard or Foundry, pick a battlefield and select **Deploy**.
+
+If you already have a local copy of this branch, open `Get-Stormbreak.html` and expand **Already downloaded the repository ZIP?** Select all ten files in `Stormbreak-playable/data` to assemble the game offline. Each part is a fragment of the original file. The downloader checks the complete game against its SHA-256 before saving.
 
 The game runs offline once downloaded, with no installation or build step.
+
+Stormbreak adds rolling nuclear clouds, heavier weapon effects, ship wakes and reflections, and more detail across all nine battlefields. To carry over a Forgelight match, export its save as JSON and import it in Stormbreak’s match menu.
 
 ## Getting started
 
@@ -38,9 +42,14 @@ The game runs offline once downloaded, with no installation or build step.
 
 Open **Controls** in the game for the full field manual.
 
+## Rebuild Stormbreak
+
+[Download the source kit](https://github.com/cardiobrad/ta-remake/raw/refs/heads/titan-arsenal/Iron-Divide-Stormbreak-Source.zip) and extract it beside the downloaded HTML. The kit reuses the assets in that file. With Python 3 and Node.js installed, run `python3 workflow.py` inside the extracted `Stormbreak` folder. Its README covers testing, artwork generation and recording.
+
 ## Other versions
 
-- [Iron Divide: Titan Arsenal](https://github.com/cardiobrad/ta-remake/blob/main/Iron-Divide-Titan-Arsenal.html) is the previous standalone build. Its editable development source is in [Iron-Divide-Titan-Arsenal-Source.zip](https://github.com/cardiobrad/ta-remake/blob/main/Iron-Divide-Titan-Arsenal-Source.zip).
+- [Iron Divide — Warfront](https://github.com/cardiobrad/ta-remake/blob/titan-arsenal/Iron-Divide-Warfront.html) is the earlier standalone build.
+- [Iron Divide: Titan Arsenal](https://github.com/cardiobrad/ta-remake/blob/main/Iron-Divide-Titan-Arsenal.html) is an earlier standalone build. Its editable development source is in [Iron-Divide-Titan-Arsenal-Source.zip](https://github.com/cardiobrad/ta-remake/blob/main/Iron-Divide-Titan-Arsenal-Source.zip).
 - The code in the repository's `src` folder belongs to the earlier Hybrid 3D version.
 
 ## Earlier Hybrid 3D version
